@@ -196,7 +196,7 @@ module.exports = class Util {
 	}
 
 	static embedURL(title, uri, display) {
-		return `[${title}](${uri.replaceAll(')', '%29')}${display ? ` "${display}"` : ''})`;
+		return `[${title}](${uri}${display ? ` "${display}"` : ''})`;
 	}
 
 	static checkFileExists(filepath) {

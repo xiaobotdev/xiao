@@ -61,7 +61,7 @@ module.exports = class WikipediaCommand extends Command {
 		} else {
 			fact += ' ';
 		}
-		const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(query).replaceAll(')', '%29')}`;
+		const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(query)}`;
 		fact += embedURL('Read more...', url);
 		const embed = new EmbedBuilder()
 			.setColor(0xE7E7E7)
