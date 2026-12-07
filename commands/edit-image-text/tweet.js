@@ -328,7 +328,7 @@ module.exports = class TweetCommand extends Command {
 				avatarShape: body.profileImageShape,
 				label,
 				checkType,
-				followers: body.legacy.followersCount
+				followers: body.relationshipCounts.followers
 			};
 		} catch (err) {
 			const defaultPfp = await readFile(path.join(__dirname, '..', '..', 'assets', 'images', 'tweet', 'default.png'));
