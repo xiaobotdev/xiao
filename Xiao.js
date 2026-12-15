@@ -1,8 +1,9 @@
 require('dotenv').config();
 const { XIAO_TOKEN, OWNERS, XIAO_PREFIX, INVITE } = process.env;
-const { mkdir } = require('fs/promises');
+const { mkdir, readFile } = require('fs/promises');
 const path = require('path');
 const math = require('mathjs');
+const { Magick, initializeImageMagick } = require('@imagemagick/magick-wasm');
 const {
 	GatewayIntentBits,
 	Partials,
@@ -239,6 +240,15 @@ client.on('clientReady', async () => {
 		client.logger.info('[FONTS] All fonts loaded.');
 	} catch (err) {
 		client.logger.error(`[FONTS] Failed to load fonts\n${err.stack}`);
+	}
+
+	// Initialize ImageMagick
+	try {
+		const wasmBytes = await readFile(path.join(require.resolve('@imagemagick/magick-wasm'), '..', 'x86', 'magick.wasm'));
+		await initializeImageMagick(wasmBytes);
+		client.logger.info(`[MAGICK] Intialized ImageMagick (Version ${Magick.imageMagickVersion}).`);
+	} catch (err) {
+		client.logger.error(`[MAGICK] Failed to initialize ImageMagick\n${err.stack}`);
 	}
 
 	// Set up moment timezones

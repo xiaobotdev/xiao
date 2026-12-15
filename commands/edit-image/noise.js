@@ -1,9 +1,9 @@
 const Command = require('../../framework/Command');
 const { PermissionFlagsBits } = require('discord.js');
-const gm = require('gm').subClass({ imageMagick: '7+' });
 const request = require('node-superfetch');
-const { magikToBuffer } = require('../../util/Util');
-const types = ['uniform', 'gaussian', 'multiplicative', 'impulse', 'laplacian', 'poisson'];
+const { ImageMagick, MagickFormat, NoiseType } = require('@imagemagick/magick-wasm');
+const types = Object.keys(NoiseType).filter(type => type !== 'Undefined').map(type => type.toLowerCase());
+const { firstUpperCase } = require('../../util/Util');
 
 module.exports = class NoiseCommand extends Command {
 	constructor(client) {
@@ -36,11 +36,20 @@ module.exports = class NoiseCommand extends Command {
 
 	async run(msg, { type, image }) {
 		const { body } = await request.get(image);
-		const magik = gm(body);
-		magik.noise(type);
-		magik.setFormat('png');
-		const attachment = await magikToBuffer(magik);
+		const attachment = await this.editImage(body, type);
 		if (Buffer.byteLength(attachment) > 2.5e+7) return msg.reply('Resulting image was above 25 MB.');
 		return msg.say({ files: [{ attachment, name: 'noise.png' }] });
+	}
+
+	editImage(image, type) {
+		return new Promise(res => {
+			ImageMagick.read(image, magik => {
+				if (type === 'multiplicativegaussian') type = 'multiplicativeGaussian';
+				magik.addNoise(NoiseType[firstUpperCase(type)]);
+				magik.write(MagickFormat.Png, result => {
+					return res(Buffer.from(result));
+				});
+			});
+		});
 	}
 };

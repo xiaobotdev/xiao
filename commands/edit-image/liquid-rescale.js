@@ -1,8 +1,7 @@
 const Command = require('../../framework/Command');
 const { PermissionFlagsBits } = require('discord.js');
-const gm = require('gm').subClass({ imageMagick: '7+' });
 const request = require('node-superfetch');
-const { magikToBuffer } = require('../../util/Util');
+const { ImageMagick, MagickFormat } = require('@imagemagick/magick-wasm');
 
 module.exports = class LiquidRescaleCommand extends Command {
 	constructor(client) {
@@ -29,13 +28,20 @@ module.exports = class LiquidRescaleCommand extends Command {
 
 	async run(msg, { image }) {
 		const { body } = await request.get(image);
-		const magik = gm(body);
-		magik.out('-liquid-rescale');
-		magik.out('50%');
-		magik.implode(0.25);
-		magik.setFormat('png');
-		const attachment = await magikToBuffer(magik);
+		const attachment = await this.editImage(body);
 		if (Buffer.byteLength(attachment) > 2.5e+7) return msg.reply('Resulting image was above 25 MB.');
 		return msg.say({ files: [{ attachment, name: 'liquid-rescale.png' }] });
+	}
+
+	editImage(image) {
+		return new Promise(res => {
+			ImageMagick.read(image, magik => {
+				magik.liquidRescale(Math.floor(magik.width / 2), Math.floor(magik.height / 2));
+				magik.implode(0.25);
+				magik.write(MagickFormat.Png, result => {
+					return res(Buffer.from(result));
+				});
+			});
+		});
 	}
 };

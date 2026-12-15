@@ -186,15 +186,6 @@ module.exports = class Util {
 		return ((r << 16) | (g << 8) | b).toString(16);
 	}
 
-	static magikToBuffer(magik) {
-		return new Promise((res, rej) => {
-			magik.toBuffer((err, buffer) => {
-				if (err) return rej(err);
-				return res(buffer);
-			});
-		});
-	}
-
 	static embedURL(title, uri, display) {
 		return `[${title}](${uri}${display ? ` "${display}"` : ''})`;
 	}

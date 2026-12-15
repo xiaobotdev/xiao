@@ -38,7 +38,7 @@ module.exports = class HoroscopeCommand extends Command {
 			.setColor(0x9797FF)
 			.setTitle(`Horoscope for ${firstUpperCase(sign)}...`)
 			.setURL(`https://astrology.tv/horoscope/daily/${sign}/`)
-			.setFooter({ text: '© 2026 AstrologyTV. All rights reserved.' })
+			.setFooter({ text: '© 2027 AstrologyTV. All rights reserved.' })
 			.setThumbnail(this.getImageURL(sign))
 			.setTimestamp()
 			.setDescription(horoscope);

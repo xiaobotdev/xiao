@@ -1,8 +1,7 @@
 const Command = require('../../framework/Command');
 const { PermissionFlagsBits } = require('discord.js');
-const gm = require('gm').subClass({ imageMagick: '7+' });
 const request = require('node-superfetch');
-const { magikToBuffer } = require('../../util/Util');
+const { ImageMagick, MagickFormat } = require('@imagemagick/magick-wasm');
 
 module.exports = class SwirlCommand extends Command {
 	constructor(client) {
@@ -34,11 +33,19 @@ module.exports = class SwirlCommand extends Command {
 
 	async run(msg, { degrees, image }) {
 		const { body } = await request.get(image);
-		const magik = gm(body);
-		magik.swirl(degrees);
-		magik.setFormat('png');
-		const attachment = await magikToBuffer(magik);
+		const attachment = await this.editImage(body, degrees);
 		if (Buffer.byteLength(attachment) > 2.5e+7) return msg.reply('Resulting image was above 25 MB.');
 		return msg.say({ files: [{ attachment, name: 'swirl.png' }] });
+	}
+
+	editImage(image, degrees) {
+		return new Promise(res => {
+			ImageMagick.read(image, magik => {
+				magik.swirl(degrees);
+				magik.write(MagickFormat.Png, result => {
+					return res(Buffer.from(result));
+				});
+			});
+		});
 	}
 };

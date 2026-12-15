@@ -108,16 +108,14 @@ recommend setting this to anything higher than 1.
 5. Create a file named `.env` and fill it out as shown in above and in `.env.example`.
 6. Run `apt update` and `apt upgrade` to install the latest dependencies of your distro.
 7. Run `apt install ffmpeg` to install ffmpeg.
-8. Run `apt install liblqr-1-0-dev liblqr-1-0` to install liblqr (needed for ImageMagick).
-9. [Follow these instructions to install ImageMagick](https://imagemagick.org/advanced-linux-installation/#linux).
-10. [Follow these instructions to set up Redis](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-22-04). Remember to set up a password!
-11. [Install DECTalk](https://github.com/dectalk/dectalk). You can install from releases or build it, just make sure to set `DECTALK_PATH`.
-12. Run `yarn install --production` in the folder you cloned the bot.
-13. Run `npx parse-domain-update` to update the domain list for `parse-domain`.
-14. Start Xiao up!
+8. [Follow these instructions to set up Redis](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-22-04). Remember to set up a password!
+9. [Install DECTalk](https://github.com/dectalk/dectalk). You can install from releases or build it, just make sure to set `DECTALK_PATH`.
+10. Run `yarn install --production` in the folder you cloned the bot.
+11. Run `npx parse-domain-update` to update the domain list for `parse-domain`.
+12. Start Xiao up!
 
 ## Commands
-Total: 514
+Total: 513
 
 ### Utility:
 
@@ -478,7 +476,6 @@ Total: 514
 * **spaghetti:** Draws an image or a user's avatar but as spaghetti.
 * **spotify-now-playing:** Draws an image or a user's avatar on a Spotify album with the name and artist of your choice.
 * **square:** Draws an image or a user's avatar as a square.
-* **squish:** Draws an image or a user's avatar but squished across the X or Y axis.
 * **steam-card:** Draws an image or a user's avatar on a Steam Trading Card.
 * **subtitle:** Adds subtitles to an image.
 * **swirl:** Draws an image or a user's avatar but swirled.
@@ -690,6 +687,7 @@ Total: 514
 ### NPM Packages
 * [@discordjs/opus](https://www.npmjs.com/package/@discordjs/opus)
 * [@discordjs/voice](https://www.npmjs.com/package/@discordjs/voice)
+* [@imagemagick/magick-wasm](https://www.npmjs.com/package/@imagemagick/magick-wasm)
 * [@mediapipe/face_detection](https://www.npmjs.com/package/@mediapipe/face_detection)
 * [@napi-rs/canvas](https://www.npmjs.com/package/@napi-rs/canvas)
 * [@skyra/gifenc](https://www.npmjs.com/package/@skyra/gifenc)
@@ -712,7 +710,6 @@ Total: 514
 * [emoji-regex](https://www.npmjs.com/package/emoji-regex)
 * [fen-validator](https://www.npmjs.com/package/fen-validator)
 * [font-finder](https://www.npmjs.com/package/font-finder)
-* [gm](https://www.npmjs.com/package/gm)
 * [html-entities](https://www.npmjs.com/package/html-entities)
 * [ioredis](https://www.npmjs.com/package/ioredis)
 * [js-chess-engine](https://www.npmjs.com/package/js-chess-engine)

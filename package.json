@@ -1,6 +1,6 @@
 {
 	"name": "xiao",
-	"version": "163.0.5",
+	"version": "164.0.0",
 	"description": "Your personal server companion.",
 	"main": "Xiao.js",
 	"scripts": {
@@ -31,6 +31,7 @@
 	"dependencies": {
 		"@discordjs/opus": "^0.11.0",
 		"@discordjs/voice": "^0.19.2",
+		"@imagemagick/magick-wasm": "^0.0.47",
 		"@mediapipe/face_detection": "^0.4.1646425229",
 		"@napi-rs/canvas": "^1.2.1",
 		"@skyra/gifenc": "^1.0.1",
@@ -52,7 +53,6 @@
 		"emoji-regex": "^11.0.0",
 		"fen-validator": "^2.0.1",
 		"font-finder": "^1.1.0",
-		"gm": "^1.25.1",
 		"html-entities": "^2.6.0",
 		"ioredis": "^6.1.1",
 		"js-chess-engine": "^2.4.6",
