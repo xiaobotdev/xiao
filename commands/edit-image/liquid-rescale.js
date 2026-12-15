@@ -38,9 +38,7 @@ module.exports = class LiquidRescaleCommand extends Command {
 			ImageMagick.read(image, magik => {
 				magik.liquidRescale(Math.floor(magik.width / 2), Math.floor(magik.height / 2));
 				magik.implode(0.25);
-				magik.write(MagickFormat.Png, result => {
-					return res(Buffer.from(result));
-				});
+				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
 	}

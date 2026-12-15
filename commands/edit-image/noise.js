@@ -46,9 +46,7 @@ module.exports = class NoiseCommand extends Command {
 			ImageMagick.read(image, magik => {
 				if (type === 'multiplicativegaussian') type = 'multiplicativeGaussian';
 				magik.addNoise(NoiseType[firstUpperCase(type)]);
-				magik.write(MagickFormat.Png, result => {
-					return res(Buffer.from(result));
-				});
+				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
 	}

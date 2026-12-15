@@ -244,7 +244,9 @@ client.on('clientReady', async () => {
 
 	// Initialize ImageMagick
 	try {
-		const wasmBytes = await readFile(path.join(require.resolve('@imagemagick/magick-wasm'), '..', 'x86', 'magick.wasm'));
+		const wasmBytes = await readFile(
+			path.join(require.resolve('@imagemagick/magick-wasm'), '..', 'x86', 'magick.wasm')
+		);
 		await initializeImageMagick(wasmBytes);
 		client.logger.info(`[MAGICK] Intialized ImageMagick (Version ${Magick.imageMagickVersion}).`);
 	} catch (err) {

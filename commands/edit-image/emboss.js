@@ -36,9 +36,7 @@ module.exports = class EmbossCommand extends Command {
 		return new Promise(res => {
 			ImageMagick.read(image, magik => {
 				magik.emboss();
-				magik.write(MagickFormat.Png, result => {
-					return res(Buffer.from(result));
-				});
+				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
 	}

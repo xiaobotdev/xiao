@@ -71,9 +71,7 @@ module.exports = class SketchCommand extends Command {
 			ImageMagick.read(image, magik => {
 				magik.colorSpace = ColorSpace.Gray;
 				magik.sketch(0, 20, 120);
-				magik.write(MagickFormat.Png, result => {
-					return res(Buffer.from(result));
-				});
+				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
 	}

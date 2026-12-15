@@ -36,9 +36,7 @@ module.exports = class CharcoalCommand extends Command {
 		return new Promise(res => {
 			ImageMagick.read(image, magik => {
 				magik.charcoal(1);
-				magik.write(MagickFormat.Png, result => {
-					return res(Buffer.from(result));
-				});
+				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
 	}

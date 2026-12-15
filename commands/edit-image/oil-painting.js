@@ -32,14 +32,12 @@ module.exports = class OilPaintingCommand extends Command {
 		if (Buffer.byteLength(attachment) > 2.5e+7) return msg.reply('Resulting image was above 25 MB.');
 		return msg.say({ files: [{ attachment, name: 'oil-painting.png' }] });
 	}
-	
+
 	editImage(image) {
 		return new Promise(res => {
 			ImageMagick.read(image, magik => {
 				magik.oilPaint(5);
-				magik.write(MagickFormat.Png, result => {
-					return res(Buffer.from(result));
-				});
+				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
 	}

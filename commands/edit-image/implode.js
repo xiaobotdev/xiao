@@ -42,9 +42,7 @@ module.exports = class ImplodeCommand extends Command {
 		return new Promise(res => {
 			ImageMagick.read(image, magik => {
 				magik.implode(level / 100);
-				magik.write(MagickFormat.Png, result => {
-					return res(Buffer.from(result));
-				});
+				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
 	}
