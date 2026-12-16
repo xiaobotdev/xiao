@@ -1155,8 +1155,6 @@ Total: 513
    - [Pokemon Fusion](https://pokemon.alexonsager.net/) (Images)
 * **remove-bg:**
    - [remove.bg](https://www.remove.bg/) ([API](https://www.remove.bg/api))
-* **sketch:**
-   - [reiinakano](https://github.com/reiinakano) ([Tensorflow Models](https://github.com/reiinakano/arbitrary-image-stylization-tfjs/))
 * **snapchat:**
    - [Google](https://www.google.com/) ([Noto Font](https://fonts.google.com/noto))
    - [Snapchat](https://www.snapchat.com/) (Design)

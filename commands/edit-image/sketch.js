@@ -1,9 +1,7 @@
 const Command = require('../../framework/Command');
 const { PermissionFlagsBits } = require('discord.js');
-const { ImageMagick, MagickFormat, ColorSpace } = require('@imagemagick/magick-wasm');
 const request = require('node-superfetch');
-const { readFile } = require('fs/promises');
-const path = require('path');
+const { ImageMagick, MagickFormat } = require('@imagemagick/magick-wasm');
 const { reactIfAble } = require('../../util/Util');
 const { LOADING_EMOJI_ID, SUCCESS_EMOJI_ID } = process.env;
 
@@ -19,24 +17,6 @@ module.exports = class SketchCommand extends Command {
 				duration: 120
 			},
 			clientPermissions: [PermissionFlagsBits.AttachFiles],
-			credit: [
-				{
-					name: 'reiinakano',
-					url: 'https://github.com/reiinakano',
-					reason: 'Tensorflow Models',
-					reasonURL: 'https://github.com/reiinakano/arbitrary-image-stylization-tfjs/'
-				}
-			],
-			flags: [
-				{
-					key: 'classic',
-					description: 'Uses the old sketch method.'
-				},
-				{
-					key: 'c',
-					description: 'Alias for classic.'
-				}
-			],
 			args: [
 				{
 					key: 'image',
@@ -49,28 +29,22 @@ module.exports = class SketchCommand extends Command {
 		});
 	}
 
-	async run(msg, { image, flags }) {
+	async run(msg, { image }) {
 		const { body } = await request.get(image);
 		await reactIfAble(msg, msg.author, LOADING_EMOJI_ID, '💬');
-		let format = 'jpg';
-		let attachment;
-		if (flags.classic || flags.c) {
-			attachment = await this.magikImage(body);
-			format = 'png';
-		} else {
-			const style = await readFile(path.join(__dirname, '..', '..', 'assets', 'images', 'sketch.jpg'));
-			attachment = await this.client.tensorflow.stylizeImage(body, style);
-		}
+		const attachment = await this.magikImage(body);
 		await reactIfAble(msg, msg.author, SUCCESS_EMOJI_ID, '✅');
 		if (Buffer.byteLength(attachment) > 2.5e+7) return msg.reply('Resulting image was above 25 MB.');
-		return msg.say({ files: [{ attachment, name: `sketch.${format}` }] });
+		return msg.say({ files: [{ attachment, name: 'sketch.png' }] });
 	}
 
-	magikImage(image) {
+	editImage(image) {
 		return new Promise(res => {
 			ImageMagick.read(image, magik => {
-				magik.colorSpace = ColorSpace.Gray;
-				magik.sketch(0, 20, 120);
+				magik.grayscale();
+				magik.despeckle();
+				magik.equalize();
+				magik.sketch(0, 2, 135);
 				magik.write(MagickFormat.Png, result => res(Buffer.from(result)));
 			});
 		});
