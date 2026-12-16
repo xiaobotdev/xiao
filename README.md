@@ -115,7 +115,7 @@ recommend setting this to anything higher than 1.
 12. Start Xiao up!
 
 ## Commands
-Total: 513
+Total: 512
 
 ### Utility:
 
@@ -339,7 +339,6 @@ Total: 513
 ### Single-Player Games:
 
 * **20-questions:** Think of something and 20Q will read your mind by asking a few simple questions.
-* **akinator:** Think about a real or fictional character, I will try to guess who it is.
 * **anagramica:** Try to find all the anagrams for a given set of letters.
 * **anime-score:** See if you can guess what a random anime's score is.
 * **antidepressant-or-tolkien:** See if you can guess if a word is an Antidepressant or Tolkien character.
@@ -998,8 +997,6 @@ Total: 513
    - [Thum.io](https://www.thum.io/) (API)
 * **20-questions:**
    - [20Q.net](http://20q.net/) (API)
-* **akinator:**
-   - [Akinator](https://en.akinator.com/) (API)
 * **anagramica:**
    - [Max Irwin](http://binarymax.com/) ([Original "Anagramica" Game, API](http://anagramica.com/))
 * **anime-score:**
