@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { XIAO_TOKEN, OWNERS, XIAO_PREFIX, INVITE } = process.env;
+const { XIAO_TOKEN, OWNERS, XIAO_PREFIX, INVITE, REPORT_CHANNEL_ID } = process.env;
 const { mkdir, readFile } = require('fs/promises');
 const path = require('path');
 const math = require('mathjs');
@@ -432,6 +432,19 @@ client.on('commandRun', command => {
 	client.logger.info(`[COMMAND] ${command.name} was used.`);
 });
 
-client.on('commandError', (command, err) => client.logger.error(`[COMMAND:${command.name}]\n${err.stack}`));
+client.on('commandError', async (command, err) => {
+	client.logger.error(`[COMMAND:${command.name}]\n${err.stack}`);
+	const channel = await client.fetchReportChannel();
+	if (channel) {
+		const embed = new EmbedBuilder()
+			.setDescription(`\`\`\`${err.stack}\`\`\``)
+			.setTitle(`⛓️‍💥 Error in command \`${command.name}\``)
+			.setAuthor({ name: client.user.tag })
+			.setFooter({ text: `ID: ${client.user.id}` })
+			.setTimestamp()
+			.setColor('Red');
+		channel.send({ embeds: [embed] }).catch(() => null);
+	}
+});
 
 client.login(XIAO_TOKEN);
