@@ -32,7 +32,7 @@ module.exports = class SketchCommand extends Command {
 	async run(msg, { image }) {
 		const { body } = await request.get(image);
 		await reactIfAble(msg, msg.author, LOADING_EMOJI_ID, '💬');
-		const attachment = await this.magikImage(body);
+		const attachment = await this.editImage(body);
 		await reactIfAble(msg, msg.author, SUCCESS_EMOJI_ID, '✅');
 		if (Buffer.byteLength(attachment) > 2.5e+7) return msg.reply('Resulting image was above 25 MB.');
 		return msg.say({ files: [{ attachment, name: 'sketch.png' }] });
