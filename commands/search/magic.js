@@ -1,6 +1,6 @@
 const Command = require('../../framework/Command');
 const request = require('node-superfetch');
-const { EmbedBuilder } = require('discord.js');
+const { EmbedBuilder, escapeMarkdown } = require('discord.js');
 const { stripIndents } = require('common-tags');
 const { embedURL } = require('../../util/Util');
 const logos = require('../../assets/json/logos');
@@ -74,7 +74,7 @@ module.exports = class MagicCommand extends Command {
 			.setAuthor({ name: 'Scryfall', iconURL: logos.scryfall, url: 'https://scryfall.com/' })
 			.setTitle(card.name);
 		if (card.power && card.toughness) {
-			embed.addField('❯ Power/Toughness', `${card.power}/${card.toughness}`, true);
+			embed.addField('❯ Power/Toughness', escapeMarkdown(`${card.power}/${card.toughness}`), true);
 		}
 		if (card.loyalty) {
 			embed.addField('❯ Loyalty', card.loyalty);
