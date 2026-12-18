@@ -69,7 +69,7 @@ module.exports = class MagicCommand extends Command {
 			.setURL(card.scryfall_uri)
 			.setColor(0x2B253A)
 			.setThumbnail(img || null)
-			.setDescription(`${card.type_line}\n\n${this.replaceWithEmoji(oracleText)}`)
+			.setDescription(`$**{card.type_line}**\n${this.replaceWithEmoji(oracleText)}`)
 			.setTitle(`${this.replaceWithEmoji(manaCost)} ${card.name}`);
 		if (card.power && card.toughness) {
 			embed.addField('❯ Power/Toughness', escapeMarkdown(`${card.power}/${card.toughness}`), true);
