@@ -74,7 +74,7 @@ module.exports = class MagicCommand extends Command {
 			.setAuthor({ name: 'Scryfall', iconURL: logos.scryfall, url: 'https://scryfall.com/' })
 			.setTitle(card.name);
 		if (card.power && card.toughness) {
-			embed.addField('❯ Power/Toughness', `${card.power}${card.toughness}`, true);
+			embed.addField('❯ Power/Toughness', `${card.power}/${card.toughness}`, true);
 		}
 		if (card.loyalty) {
 			embed.addField('❯ Loyalty', card.loyalty);
