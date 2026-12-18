@@ -62,6 +62,8 @@ module.exports = class MagicCommand extends Command {
 		let color;
 		if (card.color_identity.length > 1) {
 			color = 'DarkGold';
+		} else if (!card.color_identity.length) {
+			color = 'Grey';
 		} else {
 			switch (card.color_identity[0]) {
 				case 'W': color = 'White'; break;
@@ -69,7 +71,7 @@ module.exports = class MagicCommand extends Command {
 				case 'B': color = 'Black'; break;
 				case 'R': color = 'Red'; break;
 				case 'G': color = 'Green'; break;
-				case 'C': color = 'Gray'; break;
+				case 'C': color = 'Grey'; break;
 			}
 		}
 		const isMDFC = Boolean(card.card_faces);
