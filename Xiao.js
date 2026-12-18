@@ -1,5 +1,5 @@
 require('dotenv').config();
-const { XIAO_TOKEN, OWNERS, XIAO_PREFIX, INVITE, REPORT_CHANNEL_ID } = process.env;
+const { XIAO_TOKEN, OWNERS, XIAO_PREFIX, INVITE } = process.env;
 const { mkdir, readFile } = require('fs/promises');
 const path = require('path');
 const math = require('mathjs');
