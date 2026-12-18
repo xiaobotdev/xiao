@@ -68,7 +68,7 @@ module.exports = class MagicCommand extends Command {
 			switch (card.color_identity[0]) {
 				case 'W': color = 'White'; break;
 				case 'U': color = 'Blue'; break;
-				case 'B': color = 'Black'; break;
+				case 'B': color = 0x000000; break;
 				case 'R': color = 'Red'; break;
 				case 'G': color = 'Green'; break;
 				case 'C': color = 'Grey'; break;
