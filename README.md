@@ -116,7 +116,7 @@ recommend setting this to anything higher than 1.
 12. Start Xiao up!
 
 ## Commands
-Total: 512
+Total: 511
 
 ### Utility:
 
@@ -282,7 +282,6 @@ Total: 512
 * **gravatar:** Responds with the Gravatar for an email.
 * **http-cat:** Responds with a cat for an HTTP status code.
 * **know-your-meme:** Searches Know Your Meme for your query.
-* **lorcana:** Responds with info on a Lorcana card.
 * **magic:** Responds with info on a Magic: The Gathering card.
 * **manga:** Searches AniList for your query, getting manga results.
 * **nasa:** Searches NASA's image archive for your query.
@@ -898,9 +897,6 @@ Total: 512
    - [HTTP Cats](https://http.cat/) (API)
 * **know-your-meme:**
    - [Know Your Meme](https://knowyourmeme.com/) (Meme Data)
-* **lorcana:**
-   - [Ravensburger](https://www.disneylorcana.com/en-US) (Original Game)
-   - [Lorcana API](https://lorcana-api.com/Home.html) (API)
 * **magic:**
    - [Wizards of the Coast](https://company.wizards.com/en) ([Original Game](https://magic.wizards.com/en))
    - [Scryfall](https://scryfall.com/) ([API](https://scryfall.com/docs/api))

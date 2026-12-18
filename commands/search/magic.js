@@ -3,7 +3,6 @@ const request = require('node-superfetch');
 const { EmbedBuilder, escapeMarkdown } = require('discord.js');
 const { stripIndents } = require('common-tags');
 const { embedURL } = require('../../util/Util');
-const logos = require('../../assets/json/logos');
 const { version } = require('../../package');
 const { MANAMOJI_ON } = process.env;
 let manamoji;
@@ -70,9 +69,8 @@ module.exports = class MagicCommand extends Command {
 			.setURL(card.scryfall_uri)
 			.setColor(0x2B253A)
 			.setThumbnail(img || null)
-			.setDescription(`${this.replaceWithEmoji(manaCost)} ${card.type_line}\n\n${this.replaceWithEmoji(oracleText)}`)
-			.setAuthor({ name: 'Scryfall', iconURL: logos.scryfall, url: 'https://scryfall.com/' })
-			.setTitle(card.name);
+			.setDescription(`${card.type_line}\n\n${this.replaceWithEmoji(oracleText)}`)
+			.setTitle(`${this.replaceWithEmoji(manaCost)} ${card.name}`);
 		if (card.power && card.toughness) {
 			embed.addField('❯ Power/Toughness', escapeMarkdown(`${card.power}/${card.toughness}`), true);
 		}
