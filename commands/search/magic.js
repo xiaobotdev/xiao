@@ -69,7 +69,7 @@ module.exports = class MagicCommand extends Command {
 				case 'B': color = 'Black'; break;
 				case 'R': color = 'Red'; break;
 				case 'G': color = 'Green'; break;
-				case 'C': color = 'Grey'; break;
+				case 'C': color = 'Gray'; break;
 			}
 		}
 		const isMDFC = Boolean(card.card_faces);
