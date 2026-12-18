@@ -59,6 +59,19 @@ module.exports = class MagicCommand extends Command {
 				${funny ? '' : '_Looking for silver-border or acorn cards? Use the `--funny` flag!_'}
 			`);
 		}
+		let color;
+		if (card.color_identity.length > 1) {
+			color = 'Gold';
+		} else {
+			switch (card.color_identity[0]) {
+				case 'W': color = 'White'; break;
+				case 'U': color = 'Blue'; break;
+				case 'B': color = 'Black'; break;
+				case 'R': color = 'Red'; break;
+				case 'G': color = 'Green'; break;
+				case 'C': color = 'Grey'; break;
+			}
+		}
 		const isMDFC = Boolean(card.card_faces);
 		const oracleText = isMDFC ? card.card_faces.map(c => c.oracle_text).join('\n\n//\n\n') : card.oracle_text;
 		const manaCost = isMDFC ? card.card_faces.map(c => c.mana_cost).join(' // ') : card.mana_cost;
@@ -67,7 +80,7 @@ module.exports = class MagicCommand extends Command {
 			: card.image_uris?.normal;
 		const embed = new EmbedBuilder()
 			.setURL(card.scryfall_uri)
-			.setColor(0x2B253A)
+			.setColor(color)
 			.setThumbnail(img || null)
 			.setDescription(`**${card.type_line}**\n${this.replaceWithEmoji(oracleText)}`)
 			.setTitle(`${this.replaceWithEmoji(manaCost)} ${card.name}`);
