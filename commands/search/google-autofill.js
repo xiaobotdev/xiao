@@ -25,6 +25,10 @@ module.exports = class GoogleAutofillCommand extends Command {
 	}
 
 	async run(msg, { query }) {
+		const game = this.client.games.get(msg.channel.id);
+		if (game && game.name === this.client.registry.commands.get('google-feud').name) {
+			return msg.reply('Hey! No cheating!');
+		}
 		const { text } = await request
 			.get('https://suggestqueries.google.com/complete/search')
 			.query({

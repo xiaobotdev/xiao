@@ -49,6 +49,8 @@ module.exports = class GoogleFeudCommand extends Command {
 			if (suggestions.includes(choice)) {
 				score += 10000 - (suggestions.indexOf(choice) * 1000);
 				display[suggestions.indexOf(choice)] = choice;
+			} else if (choice === 'end') {
+				break;
 			} else {
 				--tries;
 			}
@@ -77,7 +79,7 @@ module.exports = class GoogleFeudCommand extends Command {
 		const embed = new EmbedBuilder()
 			.setColor(0x005AF0)
 			.setTitle(`${question}...?`)
-			.setDescription('Type the choice you think is a suggestion _without_ the question.')
+			.setDescription('Type the choice you think is a suggestion _without_ the question. Type `end` to quit.')
 			.setFooter({ text: `${tries} ${tries === 1 ? 'try' : 'tries'} remaining!` });
 		for (let i = 0; i < suggestions.length; i++) {
 			const num = formatNumber(10000 - (i * 1000));
