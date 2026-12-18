@@ -61,7 +61,7 @@ module.exports = class MagicCommand extends Command {
 		}
 		let color;
 		if (card.color_identity.length > 1) {
-			color = 'Gold';
+			color = 'DarkGold';
 		} else {
 			switch (card.color_identity[0]) {
 				case 'W': color = 'White'; break;
