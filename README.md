@@ -73,7 +73,7 @@ recommend setting this to anything higher than 1.
   * If you don't want or didn't install it, set this to `off`.
 
 #### Emojis IDs
-* `MANAMOJI_ON` turns on Magic the Gathering manamoji in **magic**. Leave this out to turn it off. You will need to update the emoji IDs in `manamoji.json`.
+* `MANAMOJI_ON` turns on Magic the Gathering manamoji in **magic**. Leave this out to turn it off. You will need to update the emoji IDs in `manamoji.json`. [You can download Manamoji here.](https://github.com/scryfall/manamoji-discord)
 * `SUCCESS_EMOJI_ID` is an emoji ID for when things succeed. Defaults to "✅".
 * `FAILURE_EMOJI_ID` is an emoji ID for when things fail. Defaults to "❌".
 * `LOADING_EMOJI_ID` is an emoji ID for when things are loading. Defaults to "💬".
