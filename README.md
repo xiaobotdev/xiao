@@ -835,7 +835,7 @@ Total: 511
    - [Pokémon](https://www.pokemon.com/us/) (Sprite)
 * **psycho-pass:**
    - [PSYCHO-PASS](http://psycho-pass.com/) (Original Anime)
-   - [Psycho-Pass Wiki](https://psychopass.fandom.com/wiki/Psycho-Pass_Wiki) ([Crime Coefficient Levels Data](https://psychopass.fandom.com/wiki/Crime_Coefficient_(Index%29))
+   - [Psycho-Pass Wiki](https://psychopass.fandom.com/wiki/Psycho-Pass_Wiki) ([Crime Coefficient Levels Data](https://psychopass.fandom.com/wiki/Crime_Coefficient_(Index)))
 * **ship:**
    - [Attype Studio](https://www.dafont.com/fadli-ramadhan-iskandar.d7339) ([Pinky Cupid Font](https://www.dafont.com/pinky-cupid.font))
 * **thicc:**
@@ -988,6 +988,8 @@ Total: 511
 * **name-popularity:**
    - [NameTrends.net](https://nametrends.net/) (API)
    - [Google](https://www.google.com/) ([Noto Font](https://fonts.google.com/noto))
+* **nsfw-url:**
+   - [NetAPI](https://netapi.com/list-of-adult-websites/) (Adult Site List)
 * **scrabble-score:**
    - [Hasbro](https://shop.hasbro.com/en-us) ([Original "Scrabble" Game](https://shop.hasbro.com/en-us/scrabble-words))
 * **screenshot:**
