@@ -47,7 +47,7 @@ module.exports = class XiaoClient extends CommandClient {
 	async fetchAdultSiteList(force = false) {
 		if (!force && this.adultSiteList) return this.adultSiteList;
 		const { text } = await request
-			.get('https://raw.githubusercontent.com/blocklistproject/Lists/master/alt-version/porn-nl.txt');
+			.get('https://netapi.com/api2/netapi-adult-strict.txt');
 		this.adultSiteList = text.split('\n').filter(site => site && !site.startsWith('#'));
 		setTimeout(() => this.fetchAdultSiteList(true), 8.64e+7);
 		return this.adultSiteList;

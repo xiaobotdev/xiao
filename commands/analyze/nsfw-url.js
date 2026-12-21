@@ -8,6 +8,13 @@ module.exports = class NsfwUrlCommand extends Command {
 			aliases: ['nsfw-uri', 'url-nsfw', 'uri-nsfw'],
 			group: 'analyze',
 			description: 'Determines if a URL is NSFW.',
+			credit: [
+				{
+					name: 'NetAPI',
+					url: 'https://netapi.com/list-of-adult-websites/',
+					reason: 'Adult Site List'
+				}
+			],
 			args: [
 				{
 					key: 'url',
