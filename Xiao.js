@@ -236,8 +236,20 @@ client.on('clientReady', async () => {
 	}
 
 	// Set up comic intervals
-	client.comics.tiff.setUpdateInterval();
-	client.comics.xkcd.setUpdateInterval();
+	try {
+		const total = await client.comics.tiff.fetchTotal(true);
+		client.comics.tiff.setUpdateInterval();
+		client.logger.info(`[TIFFANDEVE] Fetched total comics (${total}).`);
+	} catch (err) {
+		client.logger.error(`[TIFFANDEVE] Failed to fetch total comics\n${err.stack}`);
+	}
+	try {
+		const total = await client.comics.xkcd.fetchTotal(true);
+		client.comics.xkcd.setUpdateInterval();
+		client.logger.info(`[XKCD] Fetched total comics (${total}).`);
+	} catch (err) {
+		client.logger.error(`[XKCD] Failed to fetch total comics\n${err.stack}`);
+	}
 
 	// Register all canvas fonts
 	try {
