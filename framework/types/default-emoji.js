@@ -12,11 +12,11 @@ module.exports = class DefaultEmojiArgumentType extends ArgumentType {
 
 	validate(value) {
 		value += value;
-		return emojiRegex.test(value);
+		return emojiRegex().test(value);
 	}
 
 	parse(value) {
-		return value.match(emojiRegex)[0];
+		return value.match(emojiRegex())[0];
 	}
 
 	example() {
