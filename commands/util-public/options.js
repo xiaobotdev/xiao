@@ -20,6 +20,7 @@ module.exports = class OptionsCommand extends Command {
 			__Comic Options__
 			\`<xiao:ping-for-comics>\` Pings @everyone when a new comic releases.
 			\`<xiao:tiff-and-eve>\` New Tiff and Eve comics are sent to this channel.
+			\`<xiao:taff-n-daisy>\` New Taff n' Daisy comics are sent to this channel.
 			\`<xiao:xkcd>\` New XKCD comics are sent to this channel.
 
 			__Phone Options__

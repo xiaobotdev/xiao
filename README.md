@@ -116,7 +116,7 @@ recommend setting this to anything higher than 1.
 12. Start Xiao up!
 
 ## Commands
-Total: 511
+Total: 512
 
 ### Utility:
 
@@ -253,6 +253,7 @@ Total: 511
 
 ### Comics:
 
+* **taff-n-daisy:** Responds with a Taff N' Daisy comic, either today's, a random one, or a specific one.
 * **tiff-and-eve:** Responds with a Tiff and Eve comic, either today's, a random one, or a specific one.
 * **xkcd:** Responds with an XKCD comic, either today's, a random one, or a specific one.
 
@@ -859,6 +860,12 @@ Total: 511
    - [DreamWorks Animation](https://www.dreamworks.com/) ([Images, Original "Shrek" Movie](https://www.dreamworks.com/movies/shrek))
 * **yoff:**
    - [1Computer1](https://github.com/1Computer1) (Images)
+* **taff-n-daisy:**
+   - [.DLL](https://bsky.app/profile/did:plc:7tbbbyccta4fbedxs274uz2n) ([Original Comic](https://taffndaisy.neocities.org/))
+* **tiff-and-eve:**
+   - [Fran Sundblad](https://www.fransundblad.com/) ([Original Comic](https://www.fransundblad.com/tiff-and-eve/))
+* **xkcd:**
+   - [xkcd](https://xkcd.com/) ([API](https://xkcd.com/json.html))
 * **anime-airing:**
    - [AniList](https://anilist.co/) ([API](https://anilist.gitbook.io/anilist-apiv2-docs/))
 * **apod:**
@@ -918,14 +925,10 @@ Total: 511
 * **periodic-table:**
    - [Bowserinator](https://github.com/Bowserinator/) ([Periodic Table Data](https://github.com/Bowserinator/Periodic-Table-JSON))
    - [Google](https://www.google.com/) ([Noto Font](https://fonts.google.com/noto))
-* **tiff-and-eve:**
-   - [Fran Sundblad](https://www.fransundblad.com/) ([Original Comic](https://www.fransundblad.com/tiff-and-eve/))
 * **urban:**
    - [Urban Dictionary](https://www.urbandictionary.com/) ([API](https://github.com/zdict/zdict/wiki/Urban-dictionary-API-documentation))
 * **wikipedia:**
    - [Wikipedia](https://www.wikipedia.org/) ([API](https://en.wikipedia.org/w/api.php))
-* **xkcd:**
-   - [xkcd](https://xkcd.com/) ([API](https://xkcd.com/json.html))
 * **yu-gi-oh:**
    - [Konami](https://www.konami.com/en/) ([Original "Yu-Gi-Oh!" Game](https://www.yugioh-card.com/en/))
    - [YGOPRODECK](https://ygoprodeck.com/) ([API](https://db.ygoprodeck.com/api-guide/))

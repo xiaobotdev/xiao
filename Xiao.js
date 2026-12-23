@@ -250,6 +250,13 @@ client.on('clientReady', async () => {
 	} catch (err) {
 		client.logger.error(`[XKCD] Failed to fetch total comics\n${err.stack}`);
 	}
+	try {
+		const total = await client.comics.taff.fetchTotal(true);
+		client.comics.taff.setUpdateInterval();
+		client.logger.info(`[TAFFNDAISY] Fetched total comics (${total}).`);
+	} catch (err) {
+		client.logger.error(`[TAFFNDAISY] Failed to fetch total comics\n${err.stack}`);
+	}
 
 	// Register all canvas fonts
 	try {

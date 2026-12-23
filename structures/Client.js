@@ -12,6 +12,7 @@ const PokemonStore = require('./pokemon/PokemonStore');
 const AvatarChanger = require('./AvatarChanger');
 const TiffAndEve = require('./comics/TiffAndEve');
 const Xkcd = require('./comics/Xkcd');
+const TaffNDaisy = require('./comics/TaffNDaisy');
 const activities = require('./Activity');
 const { REPORT_CHANNEL_ID, JOIN_LEAVE_CHANNEL_ID } = process.env;
 
@@ -40,7 +41,8 @@ module.exports = class XiaoClient extends CommandClient {
 		this.adultSiteList = null;
 		this.comics = {
 			tiff: new TiffAndEve(this),
-			xkcd: new Xkcd(this)
+			xkcd: new Xkcd(this),
+			taff: new TaffNDaisy(this)
 		};
 	}
 
