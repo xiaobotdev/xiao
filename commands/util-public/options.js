@@ -17,6 +17,11 @@ module.exports = class OptionsCommand extends Command {
 			__**Server Options**__
 			Place the option in the appropriate channel's topic to use.
 
+			__Comic Options__
+			\`<xiao:ping-for-comics>\` Pings @everyone when a new comic releases.
+			\`<xiao:tiff-and-eve>\` New Tiff and Eve comics are sent to this channel.
+			\`<xiao:xkcd>\` New XKCD comics are sent to this channel.
+
 			__Phone Options__
 			\`<xiao:phone>\` Allows this channel to recieve phone calls.
 			\`<xiao:phone:auto-accept>\` Automatically accepts all incoming phone calls.

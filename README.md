@@ -251,6 +251,11 @@ Total: 511
 * **can-you-not:** Can YOU not?
 * **unflip:** Unflips a table.
 
+### Comics:
+
+* **tiff-and-eve:** Responds with a Tiff and Eve comic, either today's, a random one, or a specific one.
+* **xkcd:** Responds with an XKCD comic, either today's, a random one, or a specific one.
+
 ### Events:
 
 * **anime-airing:** Responds with a list of the anime that air today.
@@ -290,10 +295,8 @@ Total: 511
 * **npm:** Responds with information on an NPM package.
 * **periodic-table:** Finds an element on the periodic table.
 * **rule:** Responds with a rule of the internet.
-* **tiff-and-eve:** Responds with a Tiff and Eve comic, either today's, a random one, or a specific one.
 * **urban:** Defines a word, but with Urban Dictionary.
 * **wikipedia:** Searches Wikipedia for your query.
-* **xkcd:** Responds with an XKCD comic, either today's, a random one, or a specific one.
 * **yu-gi-oh:** Responds with info on a Yu-Gi-Oh! card.
 
 ### Pokédex:

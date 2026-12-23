@@ -51,6 +51,7 @@ client.registry
 		['random-seed', 'Seeded Randomizers'],
 		['single', 'Single Response'],
 		['auto', 'Automatic Response'],
+		['comics', 'Comics'],
 		['events', 'Events'],
 		['search', 'Search'],
 		['pokedex', 'Pokédex'],
@@ -233,6 +234,10 @@ client.on('clientReady', async () => {
 	} catch (err) {
 		client.logger.error(`[TIMERS] Failed to import timers\n${err.stack}`);
 	}
+
+	// Set up comic intervals
+	client.comics.tiff.setUpdateInterval();
+	client.comics.xkcd.setUpdateInterval();
 
 	// Register all canvas fonts
 	try {

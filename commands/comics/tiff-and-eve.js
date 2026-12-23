@@ -1,9 +1,5 @@
 const Command = require('../../framework/Command');
 const { PermissionFlagsBits } = require('discord.js');
-const request = require('node-superfetch');
-const cheerio = require('cheerio');
-const { decode: decodeHTML } = require('html-entities');
-const { oneLine, stripIndents } = require('common-tags');
 const types = ['random', 'today'];
 
 module.exports = class TiffAndEveCommand extends Command {
@@ -11,7 +7,7 @@ module.exports = class TiffAndEveCommand extends Command {
 		super(client, {
 			name: 'tiff-and-eve',
 			aliases: ['tiff-eve', 'tiff', 'tae'],
-			group: 'search',
+			group: 'comics',
 			description: 'Responds with a Tiff and Eve comic, either today\'s, a random one, or a specific one.',
 			clientPermissions: [PermissionFlagsBits.EmbedLinks],
 			credit: [
@@ -47,15 +43,12 @@ module.exports = class TiffAndEveCommand extends Command {
 				}
 			]
 		});
-
-		this.current = null;
-		this.cache = new Map();
 	}
 
 	async run(msg, { query, flags }) {
-		const current = await this.fetchTotal(Boolean(flags.force || flags.f));
+		const current = await this.client.comics.tiff.fetchTotal(Boolean(flags.force || flags.f));
 		if (query === 'today') {
-			const { title, alt, images, date } = await this.fetchComic(current);
+			const { title, alt, images, date } = await this.client.comics.tiff.fetchComic(current);
 			return msg.say(stripIndents`
 				[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${current}/)
 				_${alt}_
@@ -63,7 +56,7 @@ module.exports = class TiffAndEveCommand extends Command {
 		}
 		if (query === 'random') {
 			const random = Math.floor(Math.random() * (current + 1));
-			const { title, alt, images, date } = await this.fetchComic(random);
+			const { title, alt, images, date } = await this.client.comics.tiff.fetchComic(random);
 			return msg.say(stripIndents`
 				[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${random}/)
 				_${alt}_
@@ -71,37 +64,10 @@ module.exports = class TiffAndEveCommand extends Command {
 		}
 		const choice = Number.parseInt(query, 10);
 		if (current < choice) return msg.say('Could not find any results.');
-		const { title, alt, images, date } = await this.fetchComic(choice);
+		const { title, alt, images, date } = await this.client.comics.tiff.fetchComic(choice);
 		return msg.say(stripIndents`
 			[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${choice}/)
 			_${alt}_
 		`, { files: images });
-	}
-
-	async fetchTotal(force = false) {
-		if (this.current && !force) return this.current;
-		const { text } = await request.get('https://www.fransundblad.com/tiff-and-eve/');
-		const $ = cheerio.load(text);
-		this.current = Number.parseInt($('h6.colibri-word-wrap').first().text().trim().match(/(\d+)/)[1], 10);
-		setTimeout(() => { this.current = null; }, 4.32e+7);
-		return this.current;
-	}
-
-	async fetchComic(number) {
-		if (this.cache.has(number)) return this.cache.get(number);
-		const { text } = await request.get(`https://www.fransundblad.com/tiff-and-eve/${number}/`);
-		const $ = cheerio.load(text);
-		const images = $('img.attachment-full.size-full')
-			.map((_, element) => $(element).attr('src'))
-			.get()
-			.filter(Boolean);
-		const data = {
-			title: decodeHTML($('h1.colibri-word-wrap').first().text().trim()),
-			images,
-			alt: oneLine(decodeHTML($('div.colibri-post-excerpt').first().text().trim())),
-			date: $('div.metadata-item').eq(1).text().trim()
-		};
-		this.cache.set(number, data);
-		return data;
 	}
 };
