@@ -9,6 +9,7 @@ module.exports = class PruneCommand extends Command {
 			group: 'other',
 			description: 'Deletes up to 99 messages from the current channel.',
 			guildOnly: true,
+			sendTyping: false,
 			throttling: {
 				usages: 2,
 				duration: 10
