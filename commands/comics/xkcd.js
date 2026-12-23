@@ -46,7 +46,7 @@ module.exports = class XKCDCommand extends Command {
 			`, { files: [img] });
 		}
 		if (query === 'random') {
-			const random = Math.floor(Math.random() * current.body.num) + 1;
+			const random = Math.floor(Math.random() * current) + 1;
 			const { num, title, img, alt } = await this.client.comics.xkcd.fetchComic(random);
 			return msg.say(stripIndents`
 				[**${num}: ${title}**](<https://xkcd.com/${num}>)
