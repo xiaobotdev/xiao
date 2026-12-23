@@ -1,5 +1,5 @@
 const request = require('node-superfetch');
-const { EmbedBuilder } = require('discord.js');
+const { stripIndents } = require('common-tags');
 
 module.exports = class Xkcd {
 	constructor(client) {
@@ -21,15 +21,15 @@ module.exports = class Xkcd {
 				const channels = this.client.channels.cache.filter(
 					channel => channel.guild && channel.topic && channel.topic.includes('<xiao:xkcd>')
 				);
-				const data = await this.fetchComic(this.current);
-				const embed = this.makeEmbed(data);
+				const { num, title, img, alt } = await this.fetchComic(this.current);
 				for (const channel of channels.values()) {
 					try {
 						const everyone = channel.topic.includes('<xiao:ping-for-comics>');
-						await channel.send(`${everyone ? '@everyone ' : ''}**NEW XKCD COMIC!**`, {
-							embeds: [embed],
-							allowedMentions: { parse: ['everyone'] }
-						});
+						await channel.send(stripIndents`
+							${everyone ? '@everyone ' : ''}**NEW XKCD COMIC!**
+							[**${num}: ${title}**](<https://xkcd.com/${num}>)
+							_${alt}_
+						`, { files: [img], allowedMentions: { parse: ['everyone'] } });
 					} catch {
 						continue;
 					}
@@ -64,14 +64,5 @@ module.exports = class Xkcd {
 			alt: body.alt
 		});
 		return body;
-	}
-
-	makeEmbed(body) {
-		return new EmbedBuilder()
-			.setTitle(`${body.num} - ${body.title}`)
-			.setColor(0x9797FF)
-			.setURL(`https://xkcd.com/${body.num}`)
-			.setImage(body.img)
-			.setFooter({ text: body.alt });
 	}
 };

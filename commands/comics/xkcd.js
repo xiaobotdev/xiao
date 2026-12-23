@@ -1,5 +1,6 @@
 const Command = require('../../framework/Command');
 const { PermissionFlagsBits } = require('discord.js');
+const { stripIndents } = require('common-tags');
 const types = ['random', 'today'];
 
 module.exports = class XKCDCommand extends Command {
@@ -38,20 +39,26 @@ module.exports = class XKCDCommand extends Command {
 	async run(msg, { query }) {
 		const current = await this.client.comics.xkcd.fetchTotal();
 		if (query === 'today') {
-			const body = await this.client.comics.xkcd.fetchComic(current);
-			const embed = this.client.comics.xkcd.makeEmbed(body);
-			return msg.embed(embed);
+			const { num, title, img, alt } = await this.client.comics.xkcd.fetchComic(current);
+			return msg.say(stripIndents`
+				[**${num}: ${title}**](<https://xkcd.com/${num}>)
+				_${alt}_
+			`, { files: [img] });
 		}
 		if (query === 'random') {
 			const random = Math.floor(Math.random() * current.body.num) + 1;
-			const body = await this.client.comics.xkcd.fetchComic(random);
-			const embed = this.client.comics.xkcd.makeEmbed(body);
-			return msg.embed(embed);
+			const { num, title, img, alt } = await this.client.comics.xkcd.fetchComic(random);
+			return msg.say(stripIndents`
+				[**${num}: ${title}**](<https://xkcd.com/${num}>)
+				_${alt}_
+			`, { files: [img] });
 		}
 		const choice = Number.parseInt(query, 10);
 		if (current < choice) return msg.say('Could not find any results.');
-		const body = await this.client.comics.xkcd.fetchComic(choice);
-		const embed = this.client.comics.xkcd.makeEmbed(body);
-		return msg.embed(embed);
+		const { num, title, img, alt } = await this.client.comics.xkcd.fetchComic(choice);
+		return msg.say(stripIndents`
+			[**${num}: ${title}**](<https://xkcd.com/${num}>)
+			_${alt}_
+		`, { files: [img] });
 	}
 };
