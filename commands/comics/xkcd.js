@@ -44,7 +44,7 @@ module.exports = class XKCDCommand extends Command {
 		}
 		if (query === 'random') {
 			const random = Math.floor(Math.random() * current.body.num) + 1;
-			const body = await his.client.comics.xkcd.fetchComic(random);
+			const body = await this.client.comics.xkcd.fetchComic(random);
 			const embed = this.client.comics.xkcd.makeEmbed(body);
 			return msg.embed(embed);
 		}

@@ -1,5 +1,6 @@
 const Command = require('../../framework/Command');
 const { PermissionFlagsBits } = require('discord.js');
+const { stripIndents } = require('common-tags');
 const types = ['random', 'today'];
 
 module.exports = class TiffAndEveCommand extends Command {

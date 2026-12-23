@@ -10,8 +10,8 @@ const PhoneManager = require('./phone/PhoneManager');
 const TimerManager = require('./remind/TimerManager');
 const PokemonStore = require('./pokemon/PokemonStore');
 const AvatarChanger = require('./AvatarChanger');
+const TiffAndEve = require('./comics/TiffAndEve');
 const Xkcd = require('./comics/Xkcd');
-const TaffNDaisy = require('./comics/TaffNDaisy');
 const activities = require('./Activity');
 const { REPORT_CHANNEL_ID, JOIN_LEAVE_CHANNEL_ID } = process.env;
 
