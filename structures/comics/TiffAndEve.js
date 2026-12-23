@@ -29,7 +29,7 @@ module.exports = class TiffAndEve {
 						const everyone = channel.topic.includes('<xiao:ping-for-comics>');
 						await channel.send(stripIndents`
 							${everyone ? '@everyone ' : ''}**NEW TIFF AND EVE COMIC!**
-							[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${random}/)
+							[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${this.current}/)
 							_${alt}_
 						`, { files: images, allowedMentions: { parse: ['everyone'] } });
 					} catch {
@@ -38,7 +38,7 @@ module.exports = class TiffAndEve {
 				}
 				this.setUpdateInterval(8.64e+7);
 			} catch (err) {
-				client.logger.error(`[TIFFANDEVE] Failed to fetch latest comic.\n${err.stack}`);
+				this.client.logger.error(`[TIFFANDEVE] Failed to fetch latest comic.\n${err.stack}`);
 			}
 		}, time);
 	}
