@@ -20,7 +20,7 @@ module.exports = class TiffAndEve {
 					this.setUpdateInterval();
 					return;
 				}
-				await client.redis.db.set('tiff-and-eve', this.current);
+				await this.client.redis.db.set('tiff-and-eve', this.current);
 				await this.sendUpdates(this.current);
 				this.setUpdateInterval(8.64e+7);
 			} catch (err) {

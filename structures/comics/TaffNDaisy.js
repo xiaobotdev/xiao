@@ -19,7 +19,7 @@ module.exports = class TaffNDaisy {
 					this.setUpdateInterval();
 					return;
 				}
-				await client.redis.db.set('taff-n-daisy', this.current);
+				await this.client.redis.db.set('taff-n-daisy', this.current);
 				await this.sendUpdates(this.current);
 				this.setUpdateInterval(8.64e+7);
 			} catch (err) {
