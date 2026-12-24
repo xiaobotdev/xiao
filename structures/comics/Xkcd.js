@@ -60,11 +60,15 @@ module.exports = class Xkcd {
 		for (const channel of channels.values()) {
 			try {
 				const everyone = channel.topic.includes('<xiao:ping-for-comics>');
-				await channel.send(stripIndents`
-					${everyone ? '@everyone ' : ''}**NEW XKCD COMIC!**
-					[**${num}: ${title}**](<https://xkcd.com/${num}>)
-					_${alt}_
-				`, { files: [img], allowedMentions: { parse: ['everyone'] } });
+				await channel.send({
+					content: stripIndents`
+						${everyone ? '@everyone ' : ''}**NEW XKCD COMIC!**
+						[**${num}: ${title}**](<https://xkcd.com/${num}>)
+						_${alt}_
+					`,
+					files: [img],
+					allowedMentions: { parse: ['everyone'] }
+				});
 			} catch {
 				continue;
 			}

@@ -63,11 +63,15 @@ module.exports = class TiffAndEve {
 		for (const channel of channels.values()) {
 			try {
 				const everyone = channel.topic.includes('<xiao:ping-for-comics>');
-				await channel.send(stripIndents`
-					${everyone ? '@everyone ' : ''}**NEW TIFF AND EVE COMIC!**
-					[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${comic}/)
-					_${alt}_
-				`, { files: images, allowedMentions: { parse: ['everyone'] } });
+				await channel.send({
+					content: stripIndents`
+						${everyone ? '@everyone ' : ''}**NEW TIFF AND EVE COMIC!**
+						[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${comic}/)
+						_${alt}_
+					`,
+					files: images,
+					allowedMentions: { parse: ['everyone'] }
+				});
 			} catch {
 				continue;
 			}

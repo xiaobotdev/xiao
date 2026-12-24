@@ -73,11 +73,15 @@ module.exports = class TaffNDaisy {
 		for (const channel of channels.values()) {
 			try {
 				const everyone = channel.topic.includes('<xiao:ping-for-comics>');
-				await channel.send(stripIndents`
-					${everyone ? '@everyone ' : ''}**NEW TAFF N' DAISY COMIC!**
-					[**${date} - ${number}: ${title}**](<${url}>)
-					_${alt}_
-				`, { files: [image], allowedMentions: { parse: ['everyone'] } });
+				await channel.send({
+					content: stripIndents`
+						${everyone ? '@everyone ' : ''}**NEW TAFF N' DAISY COMIC!**
+						[**${date} - ${number}: ${title}**](<${url}>)
+						_${alt}_
+					`,
+					files: [image],
+					allowedMentions: { parse: ['everyone'] }
+				});
 			} catch {
 				continue;
 			}
