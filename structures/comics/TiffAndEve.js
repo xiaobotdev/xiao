@@ -20,22 +20,8 @@ module.exports = class TiffAndEve {
 					this.setUpdateInterval();
 					return;
 				}
-				const channels = this.client.channels.cache.filter(
-					channel => channel.guild && channel.topic && channel.topic.includes('<xiao:tiff-and-eve>')
-				);
-				const { title, alt, images, date } = await this.fetchComic(this.current);
-				for (const channel of channels.values()) {
-					try {
-						const everyone = channel.topic.includes('<xiao:ping-for-comics>');
-						await channel.send(stripIndents`
-							${everyone ? '@everyone ' : ''}**NEW TIFF AND EVE COMIC!**
-							[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${this.current}/)
-							_${alt}_
-						`, { files: images, allowedMentions: { parse: ['everyone'] } });
-					} catch {
-						continue;
-					}
-				}
+				await client.redis.db.set('tiff-and-eve', this.current);
+				await this.sendUpdates(this.current);
 				this.setUpdateInterval(8.64e+7);
 			} catch (err) {
 				this.client.logger.error(`[TIFFANDEVE] Failed to fetch latest comic.\n${err.stack}`);
@@ -67,5 +53,24 @@ module.exports = class TiffAndEve {
 		};
 		this.cache.set(number, data);
 		return data;
+	}
+
+	async sendUpdates(comic) {
+		const channels = this.client.channels.cache.filter(
+			channel => channel.guild && channel.topic && channel.topic.includes('<xiao:tiff-and-eve>')
+		);
+		const { title, alt, images, date } = await this.fetchComic(comic);
+		for (const channel of channels.values()) {
+			try {
+				const everyone = channel.topic.includes('<xiao:ping-for-comics>');
+				await channel.send(stripIndents`
+					${everyone ? '@everyone ' : ''}**NEW TIFF AND EVE COMIC!**
+					[**${date} - ${title}**](https://www.fransundblad.com/tiff-and-eve/${comic}/)
+					_${alt}_
+				`, { files: images, allowedMentions: { parse: ['everyone'] } });
+			} catch {
+				continue;
+			}
+		}
 	}
 };

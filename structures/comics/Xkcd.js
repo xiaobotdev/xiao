@@ -18,22 +18,8 @@ module.exports = class Xkcd {
 					this.setUpdateInterval();
 					return;
 				}
-				const channels = this.client.channels.cache.filter(
-					channel => channel.guild && channel.topic && channel.topic.includes('<xiao:xkcd>')
-				);
-				const { num, title, img, alt } = await this.fetchComic(this.current);
-				for (const channel of channels.values()) {
-					try {
-						const everyone = channel.topic.includes('<xiao:ping-for-comics>');
-						await channel.send(stripIndents`
-							${everyone ? '@everyone ' : ''}**NEW XKCD COMIC!**
-							[**${num}: ${title}**](<https://xkcd.com/${num}>)
-							_${alt}_
-						`, { files: [img], allowedMentions: { parse: ['everyone'] } });
-					} catch {
-						continue;
-					}
-				}
+				await this.client.redis.db.set('xkcd', this.current);
+				await this.sendUpdates(this.current);
 				this.setUpdateInterval(8.64e+7);
 			} catch (err) {
 				this.client.logger.error(`[XKCD] Failed to fetch latest comic.\n${err.stack}`);
@@ -64,5 +50,24 @@ module.exports = class Xkcd {
 			alt: body.alt
 		});
 		return body;
+	}
+
+	async sendUpdates(comic) {
+		const channels = this.client.channels.cache.filter(
+			channel => channel.guild && channel.topic && channel.topic.includes('<xiao:xkcd>')
+		);
+		const { num, title, img, alt } = await this.fetchComic(comic);
+		for (const channel of channels.values()) {
+			try {
+				const everyone = channel.topic.includes('<xiao:ping-for-comics>');
+				await channel.send(stripIndents`
+					${everyone ? '@everyone ' : ''}**NEW XKCD COMIC!**
+					[**${num}: ${title}**](<https://xkcd.com/${num}>)
+					_${alt}_
+				`, { files: [img], allowedMentions: { parse: ['everyone'] } });
+			} catch {
+				continue;
+			}
+		}
 	}
 };

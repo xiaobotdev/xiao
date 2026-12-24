@@ -237,21 +237,36 @@ client.on('clientReady', async () => {
 
 	// Set up comic intervals
 	try {
+		const oldTotal = await client.redis.db.get('tiff-and-eve');
 		const total = await client.comics.tiff.fetchTotal(true);
+		if (oldTotal && oldTotal < total) {
+			await client.comics.tiff.sendUpdates(total);
+			await client.redis.db.set('tiff-and-eve', total);
+		}
 		client.comics.tiff.setUpdateInterval();
 		client.logger.info(`[TIFFANDEVE] Fetched total comics (${total}).`);
 	} catch (err) {
 		client.logger.error(`[TIFFANDEVE] Failed to fetch total comics\n${err.stack}`);
 	}
 	try {
+		const oldTotal = await client.redis.db.get('xkcd');
 		const total = await client.comics.xkcd.fetchTotal(true);
+		if (oldTotal && oldTotal < total) {
+			await client.comics.xkcd.sendUpdates(total);
+			await client.redis.db.set('xkcd', total);
+		}
 		client.comics.xkcd.setUpdateInterval();
 		client.logger.info(`[XKCD] Fetched total comics (${total}).`);
 	} catch (err) {
 		client.logger.error(`[XKCD] Failed to fetch total comics\n${err.stack}`);
 	}
 	try {
+		const oldTotal = await client.redis.db.get('taff-n-daisy');
 		const total = await client.comics.taff.fetchTotal(true);
+		if (oldTotal && oldTotal < total) {
+			await client.comics.taff.sendUpdates(total);
+			await client.redis.db.set('taff-n-daisy', total);
+		}
 		client.comics.taff.setUpdateInterval();
 		client.logger.info(`[TAFFNDAISY] Fetched total comics (${total}).`);
 	} catch (err) {

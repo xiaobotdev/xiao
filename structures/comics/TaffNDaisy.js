@@ -19,22 +19,8 @@ module.exports = class TaffNDaisy {
 					this.setUpdateInterval();
 					return;
 				}
-				const channels = this.client.channels.cache.filter(
-					channel => channel.guild && channel.topic && channel.topic.includes('<xiao:taff-n-daisy>')
-				);
-				const { number, title, date, image, url, alt } = await this.fetchComic(this.current);
-				for (const channel of channels.values()) {
-					try {
-						const everyone = channel.topic.includes('<xiao:ping-for-comics>');
-						await channel.send(stripIndents`
-							${everyone ? '@everyone ' : ''}**NEW TAFF N' DAISY COMIC!**
-							[**${date} - ${number}: ${title}**](<${url}>)
-							_${alt}_
-						`, { files: [image], allowedMentions: { parse: ['everyone'] } });
-					} catch {
-						continue;
-					}
-				}
+				await client.redis.db.set('taff-n-daisy', this.current);
+				await this.sendUpdates(this.current);
 				this.setUpdateInterval(8.64e+7);
 			} catch (err) {
 				this.client.logger.error(`[TAFFNDAISY] Failed to fetch latest comic.\n${err.stack}`);
@@ -77,5 +63,24 @@ module.exports = class TaffNDaisy {
         	});
     	}
     	return this.cache;
+	}
+
+	async sendUpdates(comic) {
+		const channels = this.client.channels.cache.filter(
+			channel => channel.guild && channel.topic && channel.topic.includes('<xiao:taff-n-daisy>')
+		);
+		const { number, title, date, image, url, alt } = await this.fetchComic(comic);
+		for (const channel of channels.values()) {
+			try {
+				const everyone = channel.topic.includes('<xiao:ping-for-comics>');
+				await channel.send(stripIndents`
+					${everyone ? '@everyone ' : ''}**NEW TAFF N' DAISY COMIC!**
+					[**${date} - ${number}: ${title}**](<${url}>)
+					_${alt}_
+				`, { files: [image], allowedMentions: { parse: ['everyone'] } });
+			} catch {
+				continue;
+			}
+		}
 	}
 };
